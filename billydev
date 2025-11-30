@@ -1,1 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BILLY DEV | Professional Digital Solutions</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. CORE VARIABLES --- */
+        :root {
+            --bg: #050505;
+            --surface: #111111;
+            --border: rgba(255, 255, 255, 0.1);
+            --primary: #3b82f6; 
+            --accent: #10b981; 
+            --text-main: #ffffff;
+            --text-muted: #a1a1a1;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* --- 2. LAYOUT & UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; } /* Align start agar kalkulator rapi */
+        
+        .section-py { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+        
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; color: #fff; line-height: 1.1; }
+        h1 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 1rem; }
+        h2 { font-size: 2rem; margin-bottom: 1rem; }
+        p { color: var(--text-muted); font-size: 1rem; }
+
+        /* --- 3. NAVBAR --- */
+        nav {
+            padding: 1rem 0; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; background: rgba(5,5,5,0.9); backdrop-filter: blur(10px); z-index: 100;
+        }
+        .logo { font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.5rem; white-space: nowrap; }
+        
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(16, 185, 129, 0.1); color: var(--accent);
+            padding: 6px 12px; border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            white-space: nowrap;
+        }
+        .dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* Buttons */
+        .btn {
+            display: inline-block; padding: 12px 24px; border-radius: 8px; font-weight: 600;
+            text-decoration: none; transition: 0.3s; cursor: pointer; border: none; font-size: 0.95rem; text-align: center;
+        }
+        .btn-primary { background: #fff; color: #000; }
+        .btn-primary:hover { background: #ccc; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: #fff; }
+        .btn-outline:hover { border-color: #fff; }
+
+        /* --- 4. HERO SECTION --- */
+        .hero-stats { display: flex; gap: 2rem; margin-top: 2rem; }
+        .stat-item h4 { font-size: 1.8rem; margin-bottom: 0; }
+        .stat-item span { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* --- 5. CALCULATOR (REVISED UI) --- */
+        .calc-card {
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 2rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        /* New: Type Selector Grid */
+        .type-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem;
+        }
+        .type-btn {
+            background: #222; border: 1px solid var(--border); color: #888;
+            padding: 12px; border-radius: 8px; cursor: pointer; transition: 0.3s;
+            font-size: 0.85rem; text-align: center; font-weight: 500;
+        }
+        .type-btn:hover { background: #333; }
+        .type-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        /* Slider */
+        .range-slider { width: 100%; margin: 1rem 0; cursor: pointer; }
+        .slider-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: #666; margin-bottom: 1.5rem; }
+
+        /* Addons */
+        .toggle-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+        .toggle-btn {
+            background: #222; border: 1px solid var(--border); color: #888;
+            padding: 8px 16px; border-radius: 50px; cursor: pointer; transition: 0.3s; user-select: none; font-size: 0.8rem;
+        }
+        .toggle-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
+        
+        .price-display {
+            font-size: 3rem; font-weight: 700; color: #fff; font-family: 'Space Grotesk';
+            margin: 0.5rem 0 1rem 0; display: block;
+        }
+
+        /* --- 6. SHOP --- */
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .product-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; overflow: hidden; transition: 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .p-img { width: 100%; height: 180px; background: #222; object-fit: cover; }
+        .p-content { padding: 1.2rem; }
+        .p-price { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin-top: 8px; display: block; }
+
+        /* --- RESPONSIVE FIXES --- */
+        @media (max-width: 768px) {
+            .status-badge { display: none; }
+            .logo { font-size: 1.3rem; }
+            .btn { padding: 10px 18px; font-size: 0.85rem; }
+            .grid-2 { grid-template-columns: 1fr; gap: 2.5rem; }
+            .section-py { padding: 3rem 0; }
+            h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- NAVBAR -->
+        <nav>
+            <div class="logo">BILLY DEV.</div>
+            <div class="status-badge">
+                <span class="dot"></span> OPEN FOR WORK
+            </div>
+            <button onclick="openWA('general')" class="btn btn-primary">Book Call</button>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <header class="section-py grid-2">
+            <div>
+                <h1>High-Impact Digital Solutions.</h1>
+                <p>
+                    Saya membantu bisnis scaling-up melalui pengembangan website yang strategis, cepat, dan berfokus pada konversi penjualan.
+                </p>
+                
+                <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <a href="#calculator" class="btn btn-primary">Start Project</a>
+                    <a href="#shop" class="btn btn-outline">Browse Resources</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>100%</h4>
+                        <span>Success Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>3+</h4>
+                        <span>Years Exp.</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>24h</h4>
+                        <span>Response Time</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #1e1e1e; padding: 1.5rem; border-radius: 12px; font-family: monospace; font-size: 0.85rem; color: #aaa; border: 1px solid #333; overflow-x: auto;">
+                <div style="color: #569cd6">const</div> <div style="color: #9cdcfe; display: inline;">billyDev</div> = {<br>
+                &nbsp;&nbsp;owner: <span style="color: #ce9178">"Billy"</span>,<br>
+                &nbsp;&nbsp;stack: [<span style="color: #ce9178">"React"</span>, <span style="color: #ce9178">"Laravel"</span>, <span style="color: #ce9178">"SEO"</span>],<br>
+                &nbsp;&nbsp;status: <span style="color: #b5cea8">"Ready to Deploy"</span><br>
+                };<br><br>
+                <span style="color: #6a9955">// Let's build your dream website.</span>
+            </div>
+        </header>
+
+        <!-- PROJECT CALCULATOR (REVISED) -->
+        <section id="calculator" class="section-py">
+            <div class="grid-2">
+                <div>
+                    <h2>Project Estimator</h2>
+                    <p>
+                        Gunakan alat ini untuk mendapatkan estimasi investasi awal. Pilih jenis website dan seberapa kompleks fitur yang Anda butuhkan.
+                    </p>
+                    <ul style="margin-top: 1.5rem; list-style: none; color: #888; font-size: 0.9rem;">
+                        <li style="margin-bottom: 8px;">✓ Perjanjian Kontrak Resmi</li>
+                        <li style="margin-bottom: 8px;">✓ Garansi Bug 30 Hari</li>
+                        <li style="margin-bottom: 8px;">✓ Gratis Konsultasi Awal</li>
+                    </ul>
+                </div>
+
+                <div class="calc-card">
+                    <!-- 1. Tipe Website (Categorical) -->
+                    <label style="font-weight: 600; font-size: 0.9rem; display:block; margin-bottom: 8px;">1. Pilih Tipe Website</label>
+                    <div class="type-grid">
+                        <div class="type-btn active" onclick="selectType(this, 300, 'Landing Page')">Landing Page</div>
+                        <div class="type-btn" onclick="selectType(this, 500, 'Company Profile')">Company Profile</div>
+                        <div class="type-btn" onclick="selectType(this, 1000, 'Toko Online')">Toko Online</div>
+                        <div class="type-btn" onclick="selectType(this, 1500, 'Custom Web App')">Custom Web App</div>
+                    </div>
+
+                    <!-- 2. Kerumitan (Complexity) -->
+                    <label style="font-weight: 600; font-size: 0.9rem;">2. Tingkat Kerumitan Fitur</label>
+                    <input type="range" min="1" max="4" value="1" class="range-slider" id="complexity" oninput="calculate()">
+                    <div class="slider-labels">
+                        <span>Basic</span>
+                        <span>Standard</span>
+                        <span>Advanced</span>
+                        <span>Enterprise</span>
+                    </div>
+
+                    <!-- 3. Addons -->
+                    <label style="font-weight: 600; font-size: 0.9rem;">3. Layanan Tambahan</label>
+                    <div class="toggle-group">
+                        <div class="toggle-btn" onclick="toggleAddon(this, 300, 'SEO Optimization')">SEO Setup (+$300)</div>
+                        <div class="toggle-btn" onclick="toggleAddon(this, 500, 'Admin Panel')">Admin Dashboard (+$500)</div>
+                        <div class="toggle-btn" onclick="toggleAddon(this, 200, 'Content Writing')">Content Writing (+$200)</div>
+                    </div>
+
+                    <div style="margin-top: 2rem; border-top: 1px solid #333; padding-top: 1rem;">
+                        <div style="font-size: 0.9rem; color: #888;">Estimasi Investasi</div>
+                        <span class="price-display">$<span id="total">300</span></span>
+                        
+                        <button onclick="openWA('calculation')" class="btn btn-primary" style="width: 100%;">Book Konsultasi Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIGITAL SHOP -->
+        <section id="shop" class="section-py">
+            <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 2rem;">
+                <h2>Digital Resources</h2>
+                <a href="#" style="color: var(--primary); text-decoration: none; font-size: 0.9rem;">View All -></a>
+            </div>
+
+            <div class="shop-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=500&auto=format&fit=crop" class="p-img">
+                    <div class="p-content">
+                        <h3>Freelance OS (Notion)</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Template manajemen proyek lengkap untuk freelancer.</p>
+                        <span class="p-price">$29.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=500&auto=format&fit=crop" class="p-img">
+                    <div class="p-content">
+                        <h3>Ultimate Code Starter</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">Boilerplate HTML/CSS/JS siap pakai.</p>
+                        <span class="p-price">$49.00</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=500&auto=format&fit=crop" class="p-img">
+                    <div class="p-content">
+                        <h3>UI Design Kit</h3>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">50+ Komponen Figma untuk desain cepat.</p>
+                        <span class="p-price">$35.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer style="padding: 3rem 0; text-align: center; color: #555; font-size: 0.85rem;">
+            &copy; 2025 BILLY DEV. All Rights Reserved.
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURATION ---
+        const WA_NUMBER = "6285959180745"; 
+
+        // --- 2. CALCULATOR LOGIC (REVISED) ---
+        let basePrice = 300; // Harga default landing page
+        let currentTypeName = "Landing Page";
+        let addonsTotal = 0;
+        let selectedAddOns = [];
+        
+        // Multiplier berdasarkan slider kerumitan (1 to 4)
+        // 1 (Basic) = x1
+        // 2 (Standard) = x1.2
+        // 3 (Advanced) = x1.5
+        // 4 (Enterprise) = x2.0
+        const complexityMultipliers = [1, 1.2, 1.5, 2.0];
+        const complexityNames = ["Basic", "Standard", "Advanced", "Enterprise"];
+
+        // Fungsi pilih Tipe Website (Categorical)
+        function selectType(el, price, name) {
+            // Hapus kelas active dari tombol lain
+            document.querySelectorAll('.type-btn').forEach(btn => btn.classList.remove('active'));
+            // Tambah kelas active ke tombol ini
+            el.classList.add('active');
+            
+            basePrice = price;
+            currentTypeName = name;
+            calculate();
+        }
+
+        // Fungsi pilih Addon
+        function toggleAddon(el, price, name) {
+            el.classList.toggle('active');
+            if(el.classList.contains('active')) {
+                addonsTotal += price;
+                selectedAddOns.push(name);
+            } else {
+                addonsTotal -= price;
+                selectedAddOns = selectedAddOns.filter(item => item !== name);
+            }
+            calculate();
+        }
+
+        // Fungsi Hitung Total
+        function calculate() {
+            const sliderVal = document.getElementById('complexity').value;
+            const multiplier = complexityMultipliers[sliderVal - 1];
+            
+            // Rumus: (Harga Tipe Web * Multiplier Kerumitan) + Addons
+            const total = (basePrice * multiplier) + addonsTotal;
+            
+            const display = document.getElementById('total');
+            animateValue(display, parseInt(display.innerText), Math.floor(total), 300);
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // --- 3. WHATSAPP INTEGRATION (SMART) ---
+        function openWA(type) {
+            let message = "";
+            
+            if (type === 'general') {
+                message = `Halo Billy Dev, saya tertarik untuk booking jasa pembuatan website.%0A%0ABerikut detail kebutuhan saya:%0A- Nama:%20%0A- Jenis Website:%20%0A- Budget Estimasi:%20`;
+            } else if (type === 'calculation') {
+                const sliderVal = document.getElementById('complexity').value;
+                const complexityLevel = complexityNames[sliderVal - 1];
+                const totalEst = document.getElementById('total').innerText;
+                const addonsList = selectedAddOns.length > 0 ? selectedAddOns.join(", ") : "Tidak ada";
+
+                message = `Halo Billy Dev, saya sudah cek estimasi di website anda.%0A%0ASaya ingin konsultasi proyek:%0A%0A- Tipe Website: *${currentTypeName}*%0A- Tingkat Kerumitan: *${complexityLevel}*%0A- Add-ons: ${addonsList}%0A- Estimasi Budget Web: *$${totalEst}*%0A%0AMohon info ketersediaan waktu untuk diskusi. Terima kasih.`;
+            }
+
+            window.open(`https://wa.me/${WA_NUMBER}?text=${message}`, '_blank');
+        }
+
+        // Init Calculator
+        calculate();
+    </script>
+</body>
+</html>
